@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Batu Gunting Kertas</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #750000;
+      color: #fff;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .scoreboard {
+      margin: 20px 0;
+      font-size: 18px;
+    }
+
+    .choices img {
+      width: 100px;
+      margin: 20px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .choices img:hover {
+      transform: scale(1.15);
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background: #ff4757;
+  color: white;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #ff6b81;
+}
+#jumpscare {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#jumpscare img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <h1>GAME GBK</h1>
+
+  <div class="scoreboard">
+    <button onclick="resetScore()">Reset Score</button>
+    <p>Skor Kamu: <span id="player-score">0</span></p>
+    <p>Skor Komputer: <span id="computer-score">0</span></p>
+  </div>
+
+  <div class="choices">
+    <img src="gunting.png" alt="gunting" onclick="play('gunting')">
+    <img src="batu.png" alt="batu" onclick="play('batu')">
+    <img src="kertas.png" alt="kertas" onclick="play('kertas')">
+  </div>
+
+  <div id="result">ohim Pilih apa?</div>
+
+  <div id="jumpscare">
+  <img src="jumpscare.png" alt="jumpscare">
+</div>
+
+
+  <script>
+    const losesound = new Audio ("kalah.mp3")
+    let playerScore = 0;
+    let computerScore = 0;
+
+    function play(playerChoice) {
+      const choices = ["batu", "gunting", "kertas"];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+      let resultText = "";
+
+      if (playerChoice === computerChoice) {
+        resultText = "Seri 😐";
+      } 
+      else if (
+        (playerChoice === "batu" && computerChoice === "gunting") ||
+        (playerChoice === "gunting" && computerChoice === "kertas") ||
+        (playerChoice === "kertas" && computerChoice === "batu")
+      ) {
+        playerScore++;
+        resultText = "Menang 🔥";
+      } 
+      else {
+        computerScore++;
+        resultText = "Kalah 💀";
+        losesound.currentTime = 0;
+        losesound.play();
+        showJumpscare();
+        
+
+      }
+
+      document.getElementById("player-score").innerText = playerScore;
+      document.getElementById("computer-score").innerText = computerScore;
+
+      document.getElementById("result").innerText =
+        `Kamu pilih ${playerChoice}, Komputer pilih ${computerChoice} → ${resultText}`;
+
+     
+    }
+    function resetScore() {
+      playerScore = 0;
+      computerScore = 0;
+
+      document.getElementById("player-score").innerText = playerScore;
+     document.getElementById("computer-score").innerText = computerScore;
+     document.getElementById("result").innerText = "Score di-reset bro 😎";}
+
+     function showJumpscare() {
+  const jump = document.getElementById("jumpscare");
+  jump.style.display = "flex";
+
+  setTimeout(() => {
+    jump.style.display = "none";
+  }, 500); // 1 detik
+}
+
+
+  </script>
+
+</body>
+</html>
